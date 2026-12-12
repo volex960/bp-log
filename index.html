@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل ضغط الدم — VIZORA</title>
+<meta name="description" content="سجل ضغط الدم: دوّن القراءات وتابع المتوسط والتصنيف، والبيانات محفوظة على جهازك فقط.">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#152030;--muted:#5e6b7c;--line:#e3e8f0;--accent:#8a2f3f;--soft:#f7eef0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+header h1{font-size:1.3rem;margin:0 0 4px}
+header p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--accent);color:#fff;min-height:44px}
+button.ghost{background:var(--soft);color:var(--accent)}
+button.mini{padding:6px 10px;min-height:34px;font-size:.8rem;background:#fbeef0;color:var(--accent)}
+.avg{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.9rem}
+.avg b{font-size:1.15rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-size:.88rem}
+th{color:var(--muted);font-size:.78rem}
+.tag{border-radius:6px;padding:1px 7px;font-size:.75rem}
+.tag.normal{background:#e8f6ec;color:#1c6b32}
+.tag.elevated{background:#fff5e0;color:#8a6410}
+.tag.high,.tag.crisis{background:#fbe9e7;color:#a32a1c}
+.tag.low{background:#e8eefb;color:#1f3a8a}
+.empty{color:var(--muted);text-align:center;padding:20px 0;font-size:.9rem}
+.note{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-cms="title">سجل ضغط الدم</h1>
+    <p data-cms="subtitle">دوّن قراءاتك وتابع المتوسط — كل حاجة محفوظة على جهازك بس.</p>
+  </header>
+  <div class="ad-slot" data-slot="top"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="sys">الانقباضي</label><input id="sys" type="number" inputmode="numeric" placeholder="120"></div>
+      <div><label for="dia">الانبساطي</label><input id="dia" type="number" inputmode="numeric" placeholder="80"></div>
+      <div><label for="pulse">النبض</label><input id="pulse" type="number" inputmode="numeric" placeholder="72"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="when">التاريخ والوقت</label><input id="when" type="datetime-local"></div>
+      <div><label for="note">ملاحظة (اختياري)</label><input id="note" placeholder="بعد الرياضة، صايم..."></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button id="add">حفظ القراءة</button>
+      <button id="csv" class="ghost">تنزيل CSV</button>
+      <button id="clear" class="ghost">مسح الكل</button>
+    </div>
+    <p id="msg" class="note" hidden></p>
+  </div>
+
+  <div class="avg" id="avg" hidden></div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>التاريخ</th><th>القراءة</th><th>النبض</th><th>الحالة</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty">مفيش قراءات لسه — ابدأ بإضافة قراءة فوق.</p>
+  </div>
+
+  <p class="note" data-cms="note">القراءات وتصنيفها للاسترشاد بس، مش تشخيص ومش بديل عن دكتور. لو القراءة 180/120 أو أعلى أو معاك أعراض، اتصل بالطوارئ.</p>
+  <div class="ad-slot" data-slot="bottom"></div>
+</div>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
